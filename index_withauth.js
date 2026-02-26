@@ -7,6 +7,13 @@ const app = express();
 const PORT = 5000;
 
 // Initialize session middleware with options
+/**`secret - una clave única aleatoria utilizada para autenticar una sesión.
+
+resave - toma un valor booleano. Permite que la sesión se almacene nuevamente en el almacenamiento de sesiones, 
+incluso si la sesión nunca fue modificada durante la solicitud.
+
+saveUninitialized - esto permite que cualquier sesión no inicializada se envíe al almacenamiento. Cuando se crea
+ una sesión pero no se modifica, se le denomina no inicializada. */
 app.use(session({ secret: "fingerpint", resave: true, saveUninitialized: true }));
 
 // Middleware for user authentication
